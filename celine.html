@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>Happy-birthday baby ❤️</title>
+    <style>
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #f40092, #ff4fc7);
+            overflow: hidden
+        }
+
+        .screen {
+            display: none;
+            width: 100vw;
+            height: 100vh;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            text-align: center;
+            position: relative
+        }
+
+        #quiz {
+            display: flex
+        }
+
+        h1,
+        h2 {
+            color: #fff;
+            text-shadow: 0 0 10px #000
+        }
+
+        button {
+            padding: 15px 35px;
+            border: none;
+            border-radius: 35px;
+            font-size: 22px;
+            cursor: pointer
+        }
+
+        .correct {
+            background: #27c93f;
+            color: #fff
+        }
+
+        .wrong {
+            background: #27c93f;
+            color: #fff;
+            position: absolute
+        }
+
+        #clickBtn {
+            font-size: 30px;
+            background: gold;
+            animation: float 1.2s infinite alternate
+        }
+
+        @keyframes float {
+            to {
+                transform: translateY(-12px)
+            }
+        }
+
+        #confetti-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 9999;
+        }
+
+        .confetti {
+            position: absolute;
+            width: 12px;
+            height: 18px;
+            top: -30px;
+            opacity: 1;
+
+            animation: confettiFall linear forwards;
+        }
+
+        @keyframes confettiFall {
+
+            0% {
+                transform:
+                    translateY(-50px) rotate(0deg);
+                opacity: 1;
+            }
+
+            100% {
+                transform:
+                    translateY(120vh) rotate(1080deg);
+                opacity: 1;
+            }
+
+        }
+
+        #birthdayPage img {
+            width: 350px;
+            max-width: 90%;
+            height: auto;
+            border-radius: 25px;
+            box-shadow: 0 0 30px white;
+            position: relative;
+            z-index: 1;
+        }
+
+        #overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, .25)
+        }
+
+        #message {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80%;
+
+            color: rgb(255, 255, 255);
+            font-size: 38px;
+            font-weight: bold;
+            text-align: center;
+
+            text-shadow: 0 0 15px black;
+
+            opacity: 0;
+            transition: opacity 1.5s;
+
+            z-index: 5;
+        }
+
+        .floating {
+            position: absolute;
+            bottom: -40px;
+            animation: rise linear forwards;
+            pointer-events: none
+        }
+
+        @keyframes rise {
+            to {
+                transform: translateY(-120vh);
+                opacity: 0
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="quiz" class="screen">
+        <h1 id="question"></h1>
+        <button id="correctBtn" class="correct"></button>
+        <button id="wrongBtn" class="wrong"></button>
+    </div>
+
+    <div id="celebration" class="screen">
+        <h1>🎉 YAAAAAY! 🎉</h1>
+        <h2>I love you more baby ❤️</h2>
+        <button id="clickBtn">CLICK ME</button>
+    </div>
+
+    <div id="birthdayPage" class="screen">
+        <img src="birthday.jpg" alt="Birthday">
+        <div id="overlay"></div>
+        <div id="message"></div>
+        <audio id="loveSong">
+            <source src="romantic.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+    <div id="confetti-container"></div>
+
+    <script>
+        const questions = [
+            { q: "Which name do you think is suitable for us?", c: "Baby🥰", w: "Babe😊" },
+            { q: "What do you think my favorite color is?", c: "Black🖤", w: "Blue💙" },
+            { q: "Do you love me that much?", c: "Yes🥰", w: "Maybe😪" }
+        ];
+        let i = 0;
+        const q = document.getElementById("question"), cb = document.getElementById("correctBtn"), wb = document.getElementById("wrongBtn");
+        function load() { q.innerText = questions[i].q; cb.innerText = questions[i].c; wb.innerText = questions[i].w; wb.style.left = "55%"; wb.style.top = "60%"; }
+        load();
+        wb.onmouseover = () => { wb.style.left = Math.random() * (innerWidth - 150) + "px"; wb.style.top = Math.random() * (innerHeight - 80) + "px"; }
+        cb.onclick = () => { i++; if (i < questions.length) load(); else { quiz.style.display = "none"; celebration.style.display = "flex"; } };
+        clickBtn.onclick = () => {
+            celebration.style.display = "none";
+            birthdayPage.style.display = "flex";
+            document.getElementById("loveSong").play().catch(() => { });
+            showMessages();
+            setInterval(floating, 350);
+        };
+
+        const msgs = [
+            "❤️ Hey Beautiful...",
+            "I made this just for you.",
+            "You make every day brighter.",
+            "Thank you for loving me.",
+            "I'm grateful for every moment with you.",
+            "And I just want you to know...",
+            "That you're not just a chapter in my life,",
+            "But you're the ink that wrote the best part of my life story.",
+            "I researched and found out that your name means heavenly...",
+            "And now I know for sure that heaven found its way to me😇",
+            "And I also know that I don't have to open my wallet to prove that I love you,",
+            "Because the love I have for you is priceless and beyond any material value.",
+            "And even if I might not be there for your next birthdays,,,",
+            "I will never forget that only you were the one who showed me real affection 🥰",
+            "And made me understand what real love is ❤️",
+            "I don't care what anyone thinks about us,,",
+            "As long as what we have is mature and real.",
+            "So for this many words of mine, I want you to know that what we have is special and nothing can take that away from us.",
+            "I hope this little surprise brings a smile to your face and warmth to your heart.",
+            "And Even though some of this lines are from chatgpt 😁 si zote lakini, I'm smart🤓",
+            "I still love you and living rentfreely in your head is more than enough baby",
+            "So on this date 2nd of July, I want to wish you a very very...",
+            "Happy 19th Birthday, My Love. 🎂",
+            "Na usidhani nimesahau hukuniwish happy birthday 😂",
+            "But nevertheless my sweet sweet pie...",
+            "I Love You So Much ❤️",
+            "Forever Yours,\nBurny ❤️"
+        ];
+        const m = document.getElementById("message");
+        let idx = 0;
+        function showMessages() {
+            if (idx >= msgs.length) { m.style.opacity = 1; return; }
+            m.innerHTML = msgs[idx].replace("\n", "<br>");
+            m.style.opacity = 1;
+            if (idx === msgs.length - 1) return;
+            setTimeout(() => {
+                m.style.opacity = 0;
+                idx++;
+                setTimeout(showMessages, 1500);
+            }, 5000);
+        }
+        function floating() {
+            const e = document.createElement("div");
+            e.className = "floating";
+            e.textContent = Math.random() > .5 ? "❤️ 🥰" : "🌹 😘";
+            e.style.left = Math.random() * 100 + "vw";
+            e.style.fontSize = (20 + Math.random() * 25) + "px";
+            e.style.animationDuration = (4 + Math.random() * 4) + "s";
+            birthdayPage.appendChild(e);
+            setTimeout(() => e.remove(), 8000);
+        }
+
+    </script>
+</body>
+
+</html>
